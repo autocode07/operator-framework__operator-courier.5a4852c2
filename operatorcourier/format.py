@@ -68,6 +68,8 @@ def format_bundle(bundle):
     return formattedBundle
 
 
+import yaml
+
 def unformat_bundle(formattedBundle):
     """
     Converts a push-ready bundle into a structured object by changing
@@ -77,27 +79,22 @@ def unformat_bundle(formattedBundle):
 
     :param formattedBundle: A push-ready bundle
     """
-
-    bundle = BuildCmd()._get_empty_bundle()
-
-    if 'data' not in formattedBundle:
-        return bundle
-
-    if 'customResourceDefinitions' in formattedBundle['data']:
-        customResourceDefinitions = yaml.safe_load(
-            formattedBundle['data']['customResourceDefinitions'])
-        if customResourceDefinitions:
-            bundle['data']['customResourceDefinitions'] = customResourceDefinitions
-
-    if 'clusterServiceVersions' in formattedBundle['data']:
-        clusterServiceVersions = yaml.safe_load(
-            formattedBundle['data']['clusterServiceVersions'])
-        if clusterServiceVersions:
-            bundle['data']['clusterServiceVersions'] = clusterServiceVersions
-
-    if 'packages' in formattedBundle['data']:
-        packages = yaml.safe_load(formattedBundle['data']['packages'])
-        if packages:
-            bundle['data']['packages'] = packages
-
-    return bundle
+    if not formattedBundle:
+        return formattedBundle
+    
+    # Create a copy to avoid modifying the original
+    unformatted = formattedBundle.copy()
+    
+    # Fields that need to be converted from stringified YAML to objects
+    yaml_fields = ['customResourceDefinitions', 'clusterServiceVersions', 'packages']
+    
+    for field in yaml_fields:
+        if field in unformatted and isinstance(unformatted[field], str):
+            try:
+                # Parse the stringified YAML back into Python objects
+                unformatted[field] = yaml.safe_load(unformatted[field])
+            except yaml.YAMLError:
+                # If YAML parsing fails, leave the field as is
+                pass
+    
+    return unformatted
