@@ -250,8 +250,7 @@ class ValidateCmd():
                             if 'names' in crd['spec'] and 'group' in crd['spec']:
                                 if 'plural' in crd['spec']['names']:
                                     if csvOwnedCrd['name'] != \
-                                            crd['spec']['names']['plural'] + '.' + \
-                                            crd['spec']['group']:
+                                            crd['spec']['names']['plural'] + '.' + crd['spec']['group']:
                                         self._log_error("`CRD.spec.names.plural`."
                                                         "`CRD.spec.group` does not "
                                                         "match "
