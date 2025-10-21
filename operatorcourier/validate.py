@@ -524,10 +524,13 @@ class ValidateCmd():
             return field in levels
 
         def get_alm_kinds(alm_examples):
-            res = []
-            for example in alm_examples:
-                res.append(example["kind"])
-            return res
+            """TODO: Implement this function"""
+            kinds = []
+            if isinstance(alm_examples, list):
+                for example in alm_examples:
+                    if isinstance(example, dict) and "kind" in example:
+                        kinds.append(example["kind"])
+            return kinds
 
         def is_mediatype(mediatype):
             return mediatype in ["image/gif", "image/jpeg", "image/png", "image/svg+xml"]
