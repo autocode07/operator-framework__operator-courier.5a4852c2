@@ -154,11 +154,11 @@ class ValidateCmd():
                 valid = False
 
             if "spec" in csv:
-                if self._csv_spec_validation(csv["spec"], bundleData) is False:
-                    valid = False
-            else:
                 self._log_error("csv spec not defined.")
                 valid = False
+            else:
+                if self._csv_spec_validation(csv["spec"], bundleData) is False:
+                    valid = False
 
         return valid
 
